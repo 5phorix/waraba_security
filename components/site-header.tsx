@@ -26,7 +26,7 @@ export default function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#050a13]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/[0.14] bg-[#11213a]/84 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-[78px] items-center justify-between">
           {/* LOGO */}
@@ -51,7 +51,7 @@ export default function SiteHeader() {
                 WARABA SECURITY
               </div>
 
-              <div className="mt-0.5 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500">
+              <div className="mt-0.5 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.15em] text-slate-300">
                 <span>Bourges</span>
                 <span className="h-1 w-1 rounded-full bg-blue-400" />
                 <span>Sécurité privée</span>
@@ -71,7 +71,7 @@ export default function SiteHeader() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`group relative rounded-full px-4 py-2.5 text-sm font-medium transition duration-300 ${
+                  className={`group relative rounded-full px-4 py-2.5 text-base font-medium transition duration-300 ${
                     active
                       ? "text-white"
                       : "text-slate-400 hover:text-white"
@@ -99,7 +99,7 @@ export default function SiteHeader() {
           <div className="hidden md:flex">
             <Link
               href="/contact#devis"
-              className="group inline-flex items-center gap-2 rounded-full border border-blue-300/20 bg-blue-500/10 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-white transition duration-300 hover:border-blue-300/40 hover:bg-blue-500/20"
+              className="group inline-flex items-center gap-2 rounded-full border border-blue-300/30 bg-blue-500/15 px-5 py-2.5 text-sm font-bold uppercase tracking-[0.08em] text-white transition duration-300 hover:border-blue-300/50 hover:bg-blue-500/25"
             >
               Demander un devis
 
@@ -150,7 +150,7 @@ export default function SiteHeader() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-medium transition ${
+                  className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-medium transition ${
                     active
                       ? "bg-white/[0.07] text-white"
                       : "text-slate-400 hover:bg-white/[0.04] hover:text-white"
@@ -170,7 +170,7 @@ export default function SiteHeader() {
             <Link
               href="/contact#devis"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3.5 text-xs font-bold uppercase tracking-[0.08em] text-[#07111f] transition hover:bg-blue-100"
+              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3.5 text-sm font-bold uppercase tracking-[0.08em] text-[#07111f] transition hover:bg-blue-100"
             >
               <ShieldCheck size={16} />
               Demander un devis

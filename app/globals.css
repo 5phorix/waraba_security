@@ -6,10 +6,10 @@
 
 :root {
   /* Backgrounds */
-  --bg: #050a13;
-  --bg-soft: #08111f;
-  --bg-elevated: #0b1627;
-  --card: #0d192b;
+  --bg: #0d1728;
+  --bg-soft: #132033;
+  --bg-elevated: #1a2a42;
+  --card: #1f314c;
 
   /* Borders */
   --line: rgba(148, 163, 184, 0.14);
@@ -17,8 +17,8 @@
 
   /* Text */
   --text: #f8fafc;
-  --muted: #94a3b8;
-  --muted-light: #cbd5e1;
+  --muted: #b4c3d8;
+  --muted-light: #dce7f7;
 
   /* Brand */
   --accent: #8db7eb;
@@ -45,6 +45,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  font-size: clamp(16px, 0.2vw + 15.5px, 18px);
 }
 
 body {
@@ -54,17 +55,17 @@ body {
   background:
     radial-gradient(
       circle at 8% -8%,
-      rgba(48, 91, 145, 0.24),
+      rgba(72, 120, 184, 0.28),
       transparent 32%
     ),
     radial-gradient(
       circle at 92% 8%,
-      rgba(45, 91, 145, 0.14),
+      rgba(65, 111, 172, 0.2),
       transparent 28%
     ),
     radial-gradient(
       circle at 50% 100%,
-      rgba(23, 58, 100, 0.08),
+      rgba(37, 75, 120, 0.16),
       transparent 32%
     ),
     var(--bg);
@@ -72,6 +73,7 @@ body {
   color: var(--text);
 
   font-family: var(--font-body), sans-serif;
+  line-height: 1.6;
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

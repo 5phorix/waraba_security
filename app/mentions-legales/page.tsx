@@ -11,13 +11,13 @@ export const metadata: Metadata = {
 export default function MentionsLegalesPage() {
   return (
     <main className="container-shell section-gap pb-24">
-      <div className="rounded-3xl border border-white/10 bg-[#0a1120] p-8 sm:p-10">
+      <div className="rounded-3xl border border-white/10 bg-[#1a2b45] p-8 sm:p-10">
         <h1 className="title-font text-4xl text-white sm:text-5xl">Mentions legales</h1>
-        <p className="mt-6 text-slate-300">
+        <p className="mt-6 text-slate-200">
           Cette page est reservee aux informations juridiques detaillees de WARABA SECURITY.
         </p>
 
-        <section className="mt-8 space-y-5 text-slate-300">
+        <section className="mt-8 space-y-5 text-slate-200">
           <p>
             <strong className="text-white">Editeur du site :</strong> WARABA SECURITY
           </p>

@@ -24,7 +24,7 @@ const legal = [
 
 export default function SiteFooter() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#030810]">
+    <footer className="relative overflow-hidden border-t border-white/12 bg-[#0f1d33]">
       {/* Subtle glow */}
       <div className="pointer-events-none absolute -right-40 -top-40 h-[420px] w-[420px] rounded-full bg-blue-600/[0.07] blur-[130px]" />
 
@@ -50,13 +50,13 @@ export default function SiteFooter() {
                   WARABA SECURITY
                 </p>
 
-                <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.18em] text-slate-500">
+                <p className="mt-0.5 text-xs font-medium uppercase tracking-[0.15em] text-slate-300">
                   Bourges • Sécurité privée
                 </p>
               </div>
             </Link>
 
-            <p className="mt-7 text-sm leading-7 text-slate-400">
+            <p className="mt-7 text-base leading-7 text-slate-200">
               Sécurité privée, gardiennage et surveillance.
               Une approche fondée sur la vigilance, la prévention,
               la confiance, la discrétion et le professionnalisme.
@@ -64,7 +64,7 @@ export default function SiteFooter() {
 
             <Link
               href="/contact#devis"
-              className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-white transition hover:text-blue-300"
+              className="group mt-7 inline-flex items-center gap-2 text-base font-semibold text-white transition hover:text-blue-300"
             >
               Demander un devis
 
@@ -89,7 +89,7 @@ export default function SiteFooter() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-sm text-slate-400 transition duration-200 hover:translate-x-1 hover:text-white"
+                  className="text-base text-slate-200 transition duration-200 hover:translate-x-1 hover:text-white"
                 >
                   {item.label}
                 </Link>
@@ -103,7 +103,7 @@ export default function SiteFooter() {
               Nos activités
             </p>
 
-            <ul className="mt-6 space-y-3 text-sm text-slate-400">
+            <ul className="mt-6 space-y-3 text-base text-slate-200">
               <li>Gardiennage</li>
               <li>Surveillance</li>
               <li>Sécurité des sites</li>
@@ -115,7 +115,7 @@ export default function SiteFooter() {
 
         {/* LEGAL BAR */}
         <div className="flex flex-col gap-5 border-t border-white/10 py-7 md:flex-row md:items-center md:justify-between">
-          <p className="text-xs text-slate-600">
+          <p className="text-sm text-slate-300">
             © {new Date().getFullYear()} WARABA SECURITY. Tous droits réservés.
           </p>
 
@@ -127,7 +127,7 @@ export default function SiteFooter() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-xs text-slate-500 transition hover:text-slate-200"
+                className="text-sm text-slate-300 transition hover:text-slate-100"
               >
                 {item.label}
               </Link>
@@ -138,4 +138,3 @@ export default function SiteFooter() {
     </footer>
   );
 }
-

@@ -72,7 +72,7 @@ export default function RootLayout({
       lang="fr"
       className={`${headings.variable} ${body.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#060b16] text-slate-100">
+      <body className="min-h-full flex flex-col bg-[#10203a] text-slate-100">
         <SiteHeader />
         <div className="flex-1">{children}</div>
         <SiteFooter />
