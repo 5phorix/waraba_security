@@ -1,0 +1,637 @@
+@import "tailwindcss";
+
+/* =========================================================
+   WARABA SECURITY — GLOBAL DESIGN SYSTEM
+   ========================================================= */
+
+:root {
+  /* Backgrounds */
+  --bg: #050a13;
+  --bg-soft: #08111f;
+  --bg-elevated: #0b1627;
+  --card: #0d192b;
+
+  /* Borders */
+  --line: rgba(148, 163, 184, 0.14);
+  --line-strong: rgba(148, 163, 184, 0.22);
+
+  /* Text */
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --muted-light: #cbd5e1;
+
+  /* Brand */
+  --accent: #8db7eb;
+  --accent-light: #b9d7f5;
+  --accent-strong: #275a9c;
+
+  /* Effects */
+  --glow: rgba(65, 126, 198, 0.16);
+  --glow-strong: rgba(65, 126, 198, 0.24);
+
+  /* Layout */
+  --container: 80rem;
+}
+
+
+/* =========================================================
+   RESET / BASE
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+
+  background:
+    radial-gradient(
+      circle at 8% -8%,
+      rgba(48, 91, 145, 0.24),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 92% 8%,
+      rgba(45, 91, 145, 0.14),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      rgba(23, 58, 100, 0.08),
+      transparent 32%
+    ),
+    var(--bg);
+
+  color: var(--text);
+
+  font-family: var(--font-body), sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+
+.title-font {
+  font-family: var(--font-headings), sans-serif;
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background: rgba(141, 183, 235, 0.3);
+  color: #ffffff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+
+/* =========================================================
+   CONTAINER
+   ========================================================= */
+
+.container-shell {
+  width: 100%;
+  max-width: var(--container);
+
+  margin-left: auto;
+  margin-right: auto;
+
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-shell {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-shell {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+
+/* =========================================================
+   SECTION SPACING
+   ========================================================= */
+
+.section-gap {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+@media (min-width: 640px) {
+  .section-gap {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-gap {
+    padding-top: 8rem;
+    padding-bottom: 8rem;
+  }
+}
+
+
+/* =========================================================
+   BACKGROUND UTILITIES
+   ========================================================= */
+
+.section-dark {
+  background: var(--bg);
+}
+
+.section-soft {
+  background: var(--bg-soft);
+}
+
+.section-elevated {
+  background: var(--bg-elevated);
+}
+
+
+/* =========================================================
+   PREMIUM GRID BACKGROUND
+   ========================================================= */
+
+.security-grid {
+  position: relative;
+}
+
+.security-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: 0.035;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.5) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.5) 1px,
+      transparent 1px
+    );
+
+  background-size: 70px 70px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 90%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 90%
+  );
+}
+
+
+/* =========================================================
+   GLOW EFFECTS
+   ========================================================= */
+
+.glow-blue {
+  position: absolute;
+
+  width: 420px;
+  height: 420px;
+
+  border-radius: 9999px;
+
+  background: var(--glow);
+
+  filter: blur(120px);
+
+  pointer-events: none;
+}
+
+.glow-blue-strong {
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  border-radius: 9999px;
+
+  background: var(--glow-strong);
+
+  filter: blur(140px);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   GLASS / CARDS
+   ========================================================= */
+
+.security-card {
+  border: 1px solid var(--line);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.035),
+      rgba(255, 255, 255, 0.015)
+    );
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  transition:
+    transform 0.45s ease,
+    border-color 0.45s ease,
+    background 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+.security-card:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(141, 183, 235, 0.28);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.055),
+      rgba(255, 255, 255, 0.02)
+    );
+
+  box-shadow:
+    0 20px 70px rgba(0, 0, 0, 0.22);
+}
+
+
+/* =========================================================
+   BORDER UTILITIES
+   ========================================================= */
+
+.border-security {
+  border-color: var(--line);
+}
+
+.border-security-strong {
+  border-color: var(--line-strong);
+}
+
+
+/* =========================================================
+   PREMIUM BUTTON
+   ========================================================= */
+
+.security-button {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+
+  overflow: hidden;
+
+  border-radius: 9999px;
+
+  background: #f8fafc;
+  color: #07111f;
+
+  padding: 0.9rem 1.6rem;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.security-button:hover {
+  transform: translateY(-2px);
+
+  background: var(--accent-light);
+
+  box-shadow:
+    0 12px 30px rgba(79, 126, 185, 0.18);
+}
+
+.security-button:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   SECONDARY BUTTON
+   ========================================================= */
+
+.security-button-secondary {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  border-radius: 9999px;
+
+  padding: 0.9rem 1.6rem;
+
+  color: #ffffff;
+
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.security-button-secondary:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(141, 183, 235, 0.35);
+
+  background: rgba(255, 255, 255, 0.05);
+}
+
+
+/* =========================================================
+   CTA SHINE
+   ========================================================= */
+
+.cta-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-shine::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  transform: translateX(-120%);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(181, 208, 238, 0.22),
+      transparent
+    );
+
+  animation: shine 5s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   SCROLL REVEAL
+   ========================================================= */
+
+.stagger-in {
+  opacity: 0;
+
+  transform: translateY(20px);
+
+  animation:
+    rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
+}
+
+.stagger-2 {
+  animation-delay: 0.12s;
+}
+
+.stagger-3 {
+  animation-delay: 0.24s;
+}
+
+.stagger-4 {
+  animation-delay: 0.36s;
+}
+
+.stagger-5 {
+  animation-delay: 0.48s;
+}
+
+
+/* =========================================================
+   IMAGE / MEDIA
+   ========================================================= */
+
+.image-overlay {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-overlay::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 10, 19, 0.05),
+      rgba(5, 10, 19, 0.55)
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   DIVIDERS
+   ========================================================= */
+
+.security-divider {
+  width: 100%;
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(141, 183, 235, 0.25),
+      transparent
+    );
+}
+
+
+/* =========================================================
+   CUSTOM SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050a13;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+
+  background: #1d3557;
+
+  border: 2px solid #050a13;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #315b8d;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  35%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.04);
+  }
+}
+
+
+/* =========================================================
+   ANIMATION UTILITIES
+   ========================================================= */
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 4s ease-in-out infinite;
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 639px) {
+  .security-card:hover {
+    transform: none;
+  }
+
+  .security-button:hover,
+  .security-button-secondary:hover {
+    transform: none;
+  }
+}
