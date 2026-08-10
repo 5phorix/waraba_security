@@ -6,19 +6,19 @@
 
 :root {
   /* Backgrounds */
-  --bg: #0d1728;
-  --bg-soft: #132033;
-  --bg-elevated: #1a2a42;
-  --card: #1f314c;
+  --bg: #1a2f4a;
+  --bg-soft: #223b5b;
+  --bg-elevated: #29476d;
+  --card: #31527d;
 
   /* Borders */
   --line: rgba(148, 163, 184, 0.14);
   --line-strong: rgba(148, 163, 184, 0.22);
 
   /* Text */
-  --text: #f8fafc;
-  --muted: #b4c3d8;
-  --muted-light: #dce7f7;
+  --text: #f7fbff;
+  --muted: #d3e0f2;
+  --muted-light: #ecf3fd;
 
   /* Brand */
   --accent: #8db7eb;
@@ -45,7 +45,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
-  font-size: clamp(16px, 0.2vw + 15.5px, 18px);
+  font-size: clamp(17px, 0.2vw + 16.5px, 19px);
 }
 
 body {
@@ -55,17 +55,17 @@ body {
   background:
     radial-gradient(
       circle at 8% -8%,
-      rgba(72, 120, 184, 0.28),
+      rgba(124, 163, 215, 0.34),
       transparent 32%
     ),
     radial-gradient(
       circle at 92% 8%,
-      rgba(65, 111, 172, 0.2),
+      rgba(116, 157, 212, 0.28),
       transparent 28%
     ),
     radial-gradient(
       circle at 50% 100%,
-      rgba(37, 75, 120, 0.16),
+      rgba(92, 134, 190, 0.2),
       transparent 32%
     ),
     var(--bg);
@@ -522,15 +522,15 @@ a {
 }
 
 ::-webkit-scrollbar-track {
-  background: #050a13;
+  background: #1a2f4a;
 }
 
 ::-webkit-scrollbar-thumb {
   border-radius: 9999px;
 
-  background: #1d3557;
+  background: #446899;
 
-  border: 2px solid #050a13;
+  border: 2px solid #1a2f4a;
 }
 
 ::-webkit-scrollbar-thumb:hover {
