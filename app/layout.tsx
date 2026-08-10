@@ -19,9 +19,9 @@ const body = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://waraba-security.fr"),
-  title: "WARABA SECURITY | Securite privee a Bourges",
+  title: "WARABA SECURITY | Sécurité privée à Bourges",
   description:
-    "WARABA SECURITY est specialisee en securite privee, gardiennage et surveillance a Bourges pour les entreprises, commerces, sites industriels, entrepots et evenements.",
+    "WARABA SECURITY est spécialisée en sécurité privée, gardiennage et surveillance à Bourges pour les entreprises, commerces, sites industriels, entrepôts et événements.",
   keywords: [
     "securite privee Bourges",
     "societe de securite Bourges",
@@ -33,13 +33,28 @@ export const metadata: Metadata = {
     "surveillance de sites professionnels",
   ],
   openGraph: {
-    title: "WARABA SECURITY | Votre securite. Notre vigilance.",
+    title: "WARABA SECURITY | Votre sécurité. Notre vigilance.",
     description:
-      "Des solutions professionnelles de securite, de gardiennage et de surveillance adaptees a vos besoins.",
+      "Des solutions professionnelles de sécurité, de gardiennage et de surveillance adaptées à vos besoins.",
     url: "https://waraba-security.fr",
     siteName: "WARABA SECURITY",
     locale: "fr_FR",
     type: "website",
+    images: [
+      {
+        url: "/logo.png",
+        width: 512,
+        height: 512,
+        alt: "Logo WARABA SECURITY",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "WARABA SECURITY | Sécurité privée à Bourges",
+    description:
+      "Gardiennage, surveillance et sécurité privée pour les professionnels à Bourges et dans le Cher.",
+    images: ["/logo.png"],
   },
   robots: {
     index: true,
