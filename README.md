@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Waraba Security
 
-## Getting Started
+Site Next.js de présentation de Waraba Security, consacré à la surveillance et au gardiennage par des agents en Centre-Val de Loire. L'assistant est guidé : il ne fait appel à aucun service d'IA.
 
-First, run the development server:
+## Développement
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Le site est accessible sur <http://localhost:3000>. Pour les vérifications : `npm run lint`, `npm run build` et `node --test tests/devis.test.mjs`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demandes de devis
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Le formulaire enregistre les demandes dans Supabase et envoie une notification via Resend à `contact@warabasecurity.fr`. Aucune commande ne peut être passée sur le site.
 
-## Learn More
+1. Créer un projet Supabase et appliquer la migration [`supabase/migrations/20261207000000_create_quote_requests.sql`](supabase/migrations/20261207000000_create_quote_requests.sql), par exemple depuis l'éditeur SQL Supabase. La table utilise RLS sans politique d'accès public ; la clé de service reste exclusivement côté serveur.
+2. Configurer Resend et vérifier le domaine utilisé pour l'adresse d'expédition.
+3. Créer un fichier `.env.local` non versionné :
 
-To learn more about Next.js, take a look at the following resources:
+```dotenv
+SUPABASE_URL=https://votre-projet.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=votre-cle-service
+RESEND_API_KEY=votre-cle-resend
+RESEND_FROM_EMAIL=Waraba Security <devis@votre-domaine-verifie.fr>
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Redémarrer le serveur après modification. Sans ces variables, le formulaire affiche une indisponibilité et propose l'adresse de contact ; il ne prétend pas avoir envoyé la demande. Si l'enregistrement réussit mais que la notification échoue, l'utilisateur en est informé et peut écrire directement à Waraba. Consulter les demandes dans la table Supabase et les journaux serveur pour suivre les erreurs de notification.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Avant la mise en production, prévoir une protection anti-spam et une limitation de débit adaptées à l'hébergement, une procédure de consultation et suppression des demandes, ainsi que la durée de conservation. Ne jamais exposer la clé de service Supabase au navigateur.
 
-## Deploy on Vercel
+## Vidéo d'accueil
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+L'accueil utilise `public/hero/hero_waraba_optimise.mp4` par défaut. Cette version est recadrée et compressée pour le web ; l'original est conservé dans `public/hero/hero_waraba.mp4`. Pour utiliser une autre vidéo, définir `NEXT_PUBLIC_HERO_VIDEO_URL` lors de la construction. La vidéo est muette et redémarre automatiquement en boucle. Une image reste affichée si la vidéo ne peut pas être chargée ou si le visiteur préfère réduire les animations.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Avant publication
+
+Compléter et vérifier les mentions légales et la politique de confidentialité (identité de l'entreprise, autorisation CNAPS, hébergeur, durée de conservation et éventuels transferts de données). Vérifier également l'URL publique configurée dans les métadonnées, `app/robots.ts` et `app/sitemap.ts`, les coordonnées et le domaine d'envoi Resend. Ne pas publier les pages juridiques en l'état.

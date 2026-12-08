@@ -1,42 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Mentions legales | WARABA SECURITY",
-  description: "Informations legales de WARABA SECURITY.",
-  alternates: {
-    canonical: "/mentions-legales",
-  },
-};
+export const metadata: Metadata = { title: "Mentions légales" };
 
-export default function MentionsLegalesPage() {
+export default function LegalPage() {
   return (
-    <main className="container-shell section-gap pb-24">
-      <div className="rounded-3xl border border-white/10 bg-[#0a1120] p-8 sm:p-10">
-        <h1 className="title-font text-4xl text-white sm:text-5xl">Mentions legales</h1>
-        <p className="mt-6 text-slate-300">
-          Cette page est reservee aux informations juridiques detaillees de WARABA SECURITY.
-        </p>
-
-        <section className="mt-8 space-y-5 text-slate-300">
-          <p>
-            <strong className="text-white">Editeur du site :</strong> WARABA SECURITY
-          </p>
-          <p>
-            <strong className="text-white">Activite :</strong> Securite privee • Gardiennage • Surveillance
-          </p>
-          <p>
-            <strong className="text-white">Adresse :</strong> Bourges, France
-          </p>
-          <p>
-            <strong className="text-white">Contact :</strong> A completer
-          </p>
-          <p>
-            <strong className="text-white">Directeur de publication :</strong> A completer
-          </p>
-          <p>
-            <strong className="text-white">Hebergeur :</strong> A completer
-          </p>
-        </section>
+    <main id="contenu" className="interior">
+      <div className="shell legal-layout">
+        <nav className="breadcrumb" aria-label="Fil d’Ariane"><Link href="/">Accueil</Link><span aria-hidden="true">/</span><span aria-current="page">Mentions légales</span></nav>
+        <div className="legal-heading"><p className="eyebrow"><span /> Informations</p><h1>Mentions <em>légales.</em></h1><p>Les informations relatives au site Waraba Security.</p></div>
+        <div className="legal-content">
+          <section><span className="legal-number">01 /</span><div><h2>Éditeur du site</h2><p>Waraba Security<br />Activité : surveillance et gardiennage par des agents.</p><p>Contact : <a href="mailto:contact@warabasecurity.fr">contact@warabasecurity.fr</a></p></div></section>
+          <section><span className="legal-number">02 /</span><div><h2>Informations à compléter</h2><p>L’adresse, l’immatriculation, l’autorisation CNAPS, le directeur de publication et l’hébergeur doivent être renseignés avant la mise en ligne.</p></div></section>
+          <section><span className="legal-number">03 /</span><div><h2>Vos données personnelles</h2><p>Pour en savoir plus sur le traitement des informations transmises, consultez notre <Link href="/politique-confidentialite">politique de confidentialité</Link>.</p></div></section>
+        </div>
       </div>
     </main>
   );

@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  # Production-like service
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      cache_from:
+        - waraba-security:latest
+    image: waraba-security:latest
+    container_name: waraba-security
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - waraba-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Development service with hot reload
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      cache_from:
+        - waraba-security:dev
+    image: waraba-security:dev
+    container_name: waraba-security-dev
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=development
+    restart: unless-stopped
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    networks:
+      - waraba-network
+    profiles:
+      - dev
+
+networks:
+  waraba-network:
+    driver: bridge
+    name: waraba-network

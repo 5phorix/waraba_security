@@ -1,67 +1,30 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Manrope } from "next/font/google";
 import "./globals.css";
-import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
-import QuoteFab from "@/components/quote-fab";
-
-const headings = Barlow_Condensed({
-  variable: "--font-headings",
-  weight: ["500", "600", "700"],
-  subsets: ["latin"],
-});
-
-const body = Manrope({
-  variable: "--font-body",
-  weight: ["400", "500", "600", "700"],
-  subsets: ["latin"],
-});
+import SiteFooter from "@/components/site-footer";
+import Assistant from "@/components/assistant";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://waraba-security.fr"),
-  title: "WARABA SECURITY | Securite privee a Bourges",
-  description:
-    "WARABA SECURITY est specialisee en securite privee, gardiennage et surveillance a Bourges pour les entreprises, commerces, sites industriels, entrepots et evenements.",
-  keywords: [
-    "securite privee Bourges",
-    "societe de securite Bourges",
-    "gardiennage Bourges",
-    "surveillance Bourges",
-    "agent de securite Bourges",
-    "securite privee Cher",
-    "gardiennage entreprise",
-    "surveillance de sites professionnels",
-  ],
+  title: { default: "Waraba Security | Surveillance et gardiennage", template: "%s | Waraba Security" },
+  description: "Waraba Security accompagne vos besoins en surveillance et gardiennage par des agents en Centre-Val de Loire.",
   openGraph: {
-    title: "WARABA SECURITY | Votre securite. Notre vigilance.",
-    description:
-      "Des solutions professionnelles de securite, de gardiennage et de surveillance adaptees a vos besoins.",
-    url: "https://waraba-security.fr",
-    siteName: "WARABA SECURITY",
+    title: "Waraba Security | Surveillance et gardiennage",
+    description: "Une présence humaine pour veiller sur vos sites en Centre-Val de Loire.",
     locale: "fr_FR",
     type: "website",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="fr"
-      className={`${headings.variable} ${body.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-[#060b16] text-slate-100">
+    <html lang="fr">
+      <body>
+        <a className="skip-link" href="#contenu">Aller au contenu</a>
         <SiteHeader />
-        <div className="flex-1">{children}</div>
+        {children}
         <SiteFooter />
-        <QuoteFab />
+        <Assistant />
       </body>
     </html>
   );
