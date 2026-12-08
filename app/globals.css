@@ -67,7 +67,6 @@ h2 { font-size: clamp(35px, 4vw, 54px); line-height: 1.16; letter-spacing: -.03e
 .cover-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .about-image::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse closest-side at center, transparent 80%, #1a1a18 100%), linear-gradient(0deg, #0b0b0bcc, transparent 60%); }
 .image-caption { position: absolute; z-index: 1; left: 32px; bottom: 30px; }
-.image-caption span { display: block; margin-bottom: 13px; color: var(--orange); font-size: 10px; font-weight: 700; letter-spacing: .2em; }
 .image-caption strong { font: 32px/1.1 Georgia, serif; }
 .about-copy > p:not(.eyebrow), .area-section p:not(.eyebrow), .cta-inner p:not(.eyebrow) { color: var(--muted); line-height: 1.85; font-size: 17px; }
 .about-copy > p:not(.eyebrow) { margin-top: 24px; }

@@ -21,7 +21,7 @@ export default function HomePage() {
 
       <section className="about-section">
         <div className="shell about-grid">
-          <div className="about-image"><video className="cover-video" autoPlay muted loop playsInline preload="metadata" poster="/images/warsecur1.jpg" aria-label="Extrait vidéo Waraba Security"><source src="/wara-home.mp4" type="video/mp4" /></video><div className="image-caption"><span>WARABA SECURITY</span><strong>La vigilance<br />avant tout.</strong></div></div>
+          <div className="about-image"><video className="cover-video" autoPlay muted loop playsInline preload="metadata" poster="/images/warsecur1.jpg" aria-label="Extrait vidéo Waraba Security"><source src="/wara-home.mp4" type="video/mp4" /></video><div className="image-caption"><strong>La vigilance<br />avant tout.</strong></div></div>
           <div className="about-copy"><p className="eyebrow"><span /> Notre approche</p><h2>Une relation fondée<br /><em>sur la confiance.</em></h2><p>Chez Waraba Security, nous croyons qu’une sécurité efficace repose d’abord sur les femmes et les hommes qui la mettent en œuvre.</p><p>Vigilance, professionnalisme et discrétion guident notre accompagnement, au plus près des besoins de chaque client.</p><Link href="/a-propos" className="text-link">Découvrir notre entreprise <ArrowRight size={17} /></Link></div>
         </div>
       </section>
