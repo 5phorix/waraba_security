@@ -31,7 +31,7 @@ button { cursor: pointer; }
 .button-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero { position: relative; min-height: min(700px, calc(100svh - 84px)); display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: #191918; }
 .hero-image, .hero-video, .hero-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero-image { background: url("/images/warsecur1.jpg") center 35% / cover no-repeat; }
+.hero-image { background: url("/images/security.webp") center 35% / cover no-repeat; }
 .hero-video { object-fit: cover; }
 .hero-overlay { pointer-events: none; background: linear-gradient(90deg, rgba(10,10,9,.94) 0%, rgba(10,10,9,.72) 48%, rgba(10,10,9,.34) 100%), linear-gradient(0deg, rgba(10,10,9,.65), transparent 35%); }
 .hero-content { position: relative; z-index: 1; padding-block: 110px 140px; text-align: center; }
@@ -187,7 +187,7 @@ h2 { font-size: clamp(35px, 4vw, 54px); line-height: 1.16; letter-spacing: -.03e
 .about-opening-copy > p:last-of-type { margin-bottom: 30px; }
 .about-opening-image { position: relative; min-height: 560px; margin: 0 18px 18px 0; overflow: hidden; background: #282724; box-shadow: 18px 18px 0 #d9cdbd; }
 .about-opening-image::after { position: absolute; inset: 0; background: linear-gradient(0deg, #0b0b0bcc, transparent 58%); content: ""; }
-.about-opening-photo { object-fit: cover; object-position: 55% center; }
+.about-opening-photo { object-fit: cover; object-position: center 30%; }
 .about-opening-image figcaption { position: absolute; z-index: 1; bottom: 28px; left: 30px; display: flex; flex-direction: column; gap: 7px; color: #f3efe7; }
 .about-opening-image figcaption strong { font: 28px/1.1 Georgia, serif; }
 .about-opening-image figcaption span { color: #f3efe7; font-size: 13px; letter-spacing: .04em; }

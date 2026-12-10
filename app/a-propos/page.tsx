@@ -6,6 +6,15 @@ import { ArrowRight, Eye, Handshake, ShieldCheck, Star, Zap } from "lucide-react
 export const metadata: Metadata = {
   title: "Notre entreprise",
   description: "Implantée en Centre-Val de Loire, Waraba Security accompagne les professionnels avec des prestations de surveillance et de gardiennage.",
+  alternates: { canonical: "/a-propos" },
+  openGraph: {
+    title: "Notre entreprise | Waraba Security",
+    description: "Découvrez l’engagement de Waraba Security auprès des professionnels en Centre-Val de Loire.",
+    url: "https://waraba-security.fr/a-propos",
+    siteName: "Waraba Security",
+    locale: "fr_FR",
+    type: "website",
+  },
 };
 
 const values = [
@@ -29,14 +38,13 @@ export default function AboutPage() {
           </div>
           <figure className="about-opening-image">
             <Image
-              src="/images/warsecur1.jpg"
-              alt="Moïse DABO, gérant de Waraba Security, devant un site professionnel"
+              src="/images/security.webp"
+              alt="Agent de sécurité Waraba Security en surveillance"
               fill
               sizes="(max-width: 800px) 100vw, 55vw"
               priority
               className="about-opening-photo"
             />
-            <figcaption><strong>Moïse DABO</strong><span>Gérant de Waraba Security</span></figcaption>
           </figure>
         </div>
       </section>
